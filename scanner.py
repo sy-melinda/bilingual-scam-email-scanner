@@ -35,19 +35,25 @@ class EmailScanner:
 
         return "Low Risk"
 
-with open("sample_email/phishing_ko.txt", "r", encoding="utf-8") as file:
-    email_text = file.read()
+files = [
+    "sample_email/phishing_ko.txt",
+    "sample_email/phishing_eng.txt"
+]
 
-scanner = EmailScanner()
+for filename in files:
 
-findings = scanner.scan(email_text)
+    with open(filename, "r", encoding="utf-8") as file:
+        email_text = file.read()
 
-print("\n===== SECURITY REPORT =====\n")
+    scanner = EmailScanner()
+    findings = scanner.scan(email_text)
 
-for i, item in enumerate(findings, start=1):
-    print(f"{i}. {item}\n")
+    print(f"\n===== SECURITY REPORT ({filename}) =====\n")
 
-print("\n----------------------------\n")
-print(f"Risk Score: {scanner.score}\n")
-print(f"Risk Level: {scanner.get_risk_level()}\n")
+    for i, item in enumerate(findings, start =1):
+        print(f"{i}. {item}")
+
+    print("\n----------------------------------------")
+    print(f"Risk Score: {scanner.score}")
+    print(f"Risk Level: {scanner.get_risk_level()}")
             
