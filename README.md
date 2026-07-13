@@ -24,5 +24,5 @@ A python-based scanner that detects potential scam and phishing emails in Korean
   3. Found 1 URL(s): https://secure-account-verification.xyz
 
   ----------------------------------------------------------
-Risk Score: 35
-Rish Level: Medium Risk
+  Risk Score: 35
+  Rish Level: Medium Risk
